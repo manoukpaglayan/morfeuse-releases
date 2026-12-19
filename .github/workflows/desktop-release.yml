@@ -1,4 +1,5 @@
 name: Publish Morfeuse desktop
+run-name: Publish Morfeuse desktop ${{ inputs.commit }}
 
 # The private source repo calls this workflow with the exact main commit.
 # Public runners avoid private Actions billing while source stays private.
@@ -69,7 +70,9 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: Morfeuse v__VERSION__
-          releaseBody: Installers for Mac (Apple silicon and Intel), Linux (AppImage and .deb) and Windows.
+          releaseBody: |
+            Source commit: ${{ inputs.commit }}
+            Installers for Mac (Apple silicon and Intel), Linux (AppImage and .deb) and Windows.
           releaseDraft: false
           prerelease: false
           releaseCommitish: main
